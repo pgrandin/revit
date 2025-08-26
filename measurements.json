@@ -1,0 +1,424 @@
+{
+  "project": {
+    "address": "123 Main Street",
+    "measurement_date": "2024-01-15",
+    "units": "feet",
+    "coordinate_system": "project_north"
+  },
+  "levels": [
+    {
+      "name": "Basement",
+      "elevation": -8.5,
+      "floor_to_floor": 8.5,
+      "walls": [
+        {
+          "id": "B-EXT-N",
+          "type": "exterior",
+          "thickness": 15,
+          "material": "concrete_insulated",
+          "start": [0, 0],
+          "end": [0, 30.67],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-EXT-E", 
+          "type": "exterior",
+          "thickness": 15,
+          "material": "concrete_insulated",
+          "start": [0, 30.67],
+          "end": [27.5, 30.67],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-EXT-S1",
+          "type": "exterior", 
+          "thickness": 15,
+          "material": "concrete_insulated",
+          "start": [27.5, 30.67],
+          "end": [27.5, 26.08],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-EXT-S2",
+          "type": "exterior",
+          "thickness": 15,
+          "material": "concrete_insulated",
+          "start": [27.5, 26.08],
+          "end": [39, 26.08],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-EXT-S3",
+          "type": "exterior",
+          "thickness": 15,
+          "material": "concrete_insulated", 
+          "start": [39, 26.08],
+          "end": [39, 0],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-EXT-W",
+          "type": "exterior",
+          "thickness": 15,
+          "material": "concrete_insulated",
+          "start": [39, 0],
+          "end": [0, 0],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-INT-1",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [15, 15.54],
+          "end": [39, 15.54],
+          "height": 8.5,
+          "openings": [
+            {"type": "door", "offset": 3, "width": 2.67, "height": 6.67}
+          ]
+        },
+        {
+          "id": "B-INT-2",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [15, 11.96],
+          "end": [26, 11.96],
+          "height": 8.5,
+          "openings": []
+        },
+        {
+          "id": "B-INT-3",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [26, 11.96],
+          "end": [26, 15.54],
+          "height": 8.5,
+          "openings": []
+        }
+      ]
+    },
+    {
+      "name": "Level 1",
+      "elevation": 0,
+      "floor_to_floor": 10,
+      "walls": [
+        {
+          "id": "L1-EXT-N1",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [0, 0],
+          "end": [0, 13.54],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 4, "width": 6, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L1-EXT-N2",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [0, 13.54],
+          "end": [0, 31.42],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-E1",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [0, 31.42],
+          "end": [16.67, 31.42],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 6, "width": 4, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L1-EXT-BAY-E",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [16.67, 31.42],
+          "end": [18.67, 33],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-BAY-S",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [18.67, 33],
+          "end": [23.33, 33],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 0.5, "width": 4, "height": 5, "sill": 2.5}
+          ]
+        },
+        {
+          "id": "L1-EXT-BAY-W",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [23.33, 33],
+          "end": [25.33, 31.42],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-E2",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [25.33, 31.42],
+          "end": [28.21, 31.42],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-GARAGE-E",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [28.21, 31.42],
+          "end": [28.21, 26.71],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-GARAGE-S",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [28.21, 26.71],
+          "end": [39.58, 26.71],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-EXT-S",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [39.58, 26.71],
+          "end": [39.58, 0],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 4, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 10, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 19, "width": 6, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L1-EXT-W",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [39.58, 0],
+          "end": [0, 0],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 14, "width": 3, "height": 6.67, "sill": 0}
+          ]
+        },
+        {
+          "id": "L1-INT-1",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [9.5, 0],
+          "end": [9.5, 17],
+          "height": 10,
+          "openings": [
+            {"type": "opening", "offset": 8, "width": 5, "height": 7, "sill": 0}
+          ]
+        },
+        {
+          "id": "L1-INT-2",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [9.5, 17],
+          "end": [23, 17],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L1-INT-3",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [23, 17],
+          "end": [23, 31.42],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 2, "width": 2.5, "height": 6.67, "sill": 0}
+          ]
+        },
+        {
+          "id": "L1-INT-4",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [28.21, 17],
+          "end": [39.58, 17],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 4, "width": 2.67, "height": 6.67, "sill": 0}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Level 2", 
+      "elevation": 10,
+      "floor_to_floor": 10,
+      "walls": [
+        {
+          "id": "L2-EXT-N",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [0, 0],
+          "end": [0, 31.42],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 4, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 10, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 20, "width": 6, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L2-EXT-E",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [0, 31.42],
+          "end": [28.21, 31.42],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 6, "width": 4, "height": 4, "sill": 3},
+            {"type": "window", "offset": 18, "width": 8, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L2-EXT-S",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [28.21, 31.42],
+          "end": [28.21, 0],
+          "height": 10,
+          "openings": [
+            {"type": "window", "offset": 4, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 10, "width": 3, "height": 4, "sill": 3},
+            {"type": "window", "offset": 20, "width": 6, "height": 4, "sill": 3}
+          ]
+        },
+        {
+          "id": "L2-EXT-W",
+          "type": "exterior",
+          "thickness": 6.5,
+          "material": "2x6_sided",
+          "start": [28.21, 0],
+          "end": [0, 0],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L2-INT-1",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [9.5, 0],
+          "end": [9.5, 14],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 5, "width": 2.5, "height": 6.67, "sill": 0}
+          ]
+        },
+        {
+          "id": "L2-INT-2",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [0, 14],
+          "end": [18.5, 14],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 12, "width": 2.5, "height": 6.67, "sill": 0}
+          ]
+        },
+        {
+          "id": "L2-INT-3",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [18.5, 0],
+          "end": [18.5, 14],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L2-INT-4",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [18.5, 14],
+          "end": [18.5, 20],
+          "height": 10,
+          "openings": []
+        },
+        {
+          "id": "L2-INT-5",
+          "type": "interior",
+          "thickness": 4.5,
+          "material": "2x4_gypsum",
+          "start": [18.5, 20],
+          "end": [28.21, 20],
+          "height": 10,
+          "openings": [
+            {"type": "door", "offset": 2, "width": 2.5, "height": 6.67, "sill": 0}
+          ]
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "concrete_insulated": {
+      "layers": [
+        {"material": "Concrete, Cast-in-Place gray", "thickness": 8},
+        {"material": "EIFS, Exterior Insulation", "thickness": 3},
+        {"material": "Softwood, Lumber", "thickness": 3.5},
+        {"material": "Gypsum Wall Board", "thickness": 0.5}
+      ]
+    },
+    "2x4_gypsum": {
+      "layers": [
+        {"material": "Gypsum Wall Board", "thickness": 0.5},
+        {"material": "Softwood, Lumber", "thickness": 3.5},
+        {"material": "Gypsum Wall Board", "thickness": 0.5}
+      ]
+    },
+    "2x6_sided": {
+      "layers": [
+        {"material": "Wood Siding", "thickness": 0.75},
+        {"material": "Gypsum Wall Board", "thickness": 0.5},
+        {"material": "Softwood, Lumber", "thickness": 5.5},
+        {"material": "Gypsum Wall Board", "thickness": 0.5}
+      ],
+      "has_siding": true
+    }
+  }
+}

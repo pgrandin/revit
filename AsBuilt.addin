@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>AsBuilt</Name>
+    <FullClassName>AsBuilt.AsBuiltCommand</FullClassName>
+    <Text>As-Built Model</Text>
+    <Description>Create as-built model from measurements</Description>
+    <VisibilityMode>AlwaysVisible</VisibilityMode>
+    <Assembly>AsBuilt.dll</Assembly>
+    <AddInId>602fe383-2648-4e98-adf8-5e6047f9dc34</AddInId>
+    <VendorId>ASBUILT</VendorId>
+    <VendorDescription>As-Built Reconstruction</VendorDescription>
+  </AddIn>
+</RevitAddIns>
