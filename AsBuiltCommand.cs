@@ -39,6 +39,7 @@ namespace AsBuilt
                 var levelBuilder = new LevelBuilder(doc);
                 var wallBuilder = new WallBuilder(doc, materialService);
                 var openingBuilder = new OpeningBuilder(doc);
+                var dimensionValidator = new DimensionValidator(doc);
 
                 // Setup units
                 using (Transaction trans = new Transaction(doc, "Setup Units"))
@@ -58,6 +59,14 @@ namespace AsBuilt
                 {
                     trans.Start();
                     materialService.SetupMaterials(buildingData.Materials);
+                    trans.Commit();
+                }
+
+                // Setup dimension types for validation
+                using (Transaction trans = new Transaction(doc, "Setup Dimension Types"))
+                {
+                    trans.Start();
+                    dimensionValidator.SetupDimensionTypes();
                     trans.Commit();
                 }
 
@@ -107,6 +116,7 @@ namespace AsBuilt
                 }
 
                 // Create floor plans for visualization
+                Dictionary<string, ViewPlan> levelViews = new Dictionary<string, ViewPlan>();
                 using (Transaction trans = new Transaction(doc, "Create Views"))
                 {
                     trans.Start();
@@ -121,11 +131,99 @@ namespace AsBuilt
                         Level level = levelBuilder.GetLevelByName(levelData.Name);
                         if (level != null)
                         {
-                            ViewPlan.Create(doc, viewFamilyType.Id, level.Id);
+                            ViewPlan view = ViewPlan.Create(doc, viewFamilyType.Id, level.Id);
+                            levelViews[levelData.Name] = view;
                         }
                     }
                     
                     trans.Commit();
+                }
+
+                // Add dimension validations
+                if (buildingData.DimensionValidations != null)
+                {
+                    int totalDimensions = 0;
+                    int validatedCount = 0;
+                    int deviationCount = 0;
+
+                    foreach (var validationSet in buildingData.DimensionValidations)
+                    {
+                        if (!levelViews.ContainsKey(validationSet.Level))
+                        {
+                            TaskDialog.Show("Warning", $"No view found for level '{validationSet.Level}'");
+                            continue;
+                        }
+
+                        ViewPlan view = levelViews[validationSet.Level];
+                        Level level = levelBuilder.GetLevelByName(validationSet.Level);
+
+                        using (Transaction trans = new Transaction(doc, $"Add Dimensions - {validationSet.Level}"))
+                        {
+                            trans.Start();
+
+                            foreach (var dimData in validationSet.Dimensions)
+                            {
+                                try
+                                {
+                                    totalDimensions++;
+
+                                    // Create points from data
+                                    XYZ point = new XYZ(dimData.Point[0], dimData.Point[1], level.Elevation);
+                                    XYZ direction = new XYZ(dimData.Direction[0], dimData.Direction[1], dimData.Direction[2]).Normalize();
+                                    
+                                    // Apply offset if provided
+                                    if (dimData.Offset != null && dimData.Offset.Length == 3)
+                                    {
+                                        XYZ offset = new XYZ(dimData.Offset[0], dimData.Offset[1], dimData.Offset[2]);
+                                        point = point.Add(offset);
+                                    }
+
+                                    // Create second point for dimension
+                                    XYZ point2 = point;
+                                    
+                                    // Create validated dimension
+                                    var dim = dimensionValidator.CreateValidatedDimension(
+                                        view, 
+                                        point, 
+                                        point2, 
+                                        direction,
+                                        dimData.Expected,
+                                        dimData.Description);
+
+                                    if (dim != null)
+                                    {
+                                        validatedCount++;
+                                        
+                                        // Check if there was a deviation
+                                        if (dimData.Expected.HasValue)
+                                        {
+                                            double actual = dim.Value.HasValue ? dim.Value.Value : 0;
+                                            double deviation = Math.Abs(actual - dimData.Expected.Value);
+                                            if (deviation > dimData.Tolerance)
+                                            {
+                                                deviationCount++;
+                                            }
+                                        }
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    TaskDialog.Show("Dimension Error", 
+                                        $"Failed to create dimension {dimData.Id}: {ex.Message}");
+                                }
+                            }
+
+                            trans.Commit();
+                        }
+                    }
+
+                    // Report validation results
+                    string validationReport = $"Dimension Validation Results:\n" +
+                                            $"Total dimensions: {totalDimensions}\n" +
+                                            $"Successfully created: {validatedCount}\n" +
+                                            $"Deviations found: {deviationCount}";
+                    
+                    TaskDialog.Show("Validation Report", validationReport);
                 }
 
                 TaskDialog.Show("Success", 

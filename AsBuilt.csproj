@@ -64,6 +64,7 @@
     <Compile Include="Services\LevelBuilder.cs" />
     <Compile Include="Services\OpeningBuilder.cs" />
     <Compile Include="Services\MaterialService.cs" />
+    <Compile Include="Services\DimensionValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

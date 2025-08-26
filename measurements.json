@@ -420,5 +420,223 @@
       ],
       "has_siding": true
     }
-  }
+  },
+  "dimension_validations": [
+    {
+      "level": "Basement",
+      "dimensions": [
+        {
+          "id": "B-DIM-001",
+          "description": "Workshop width",
+          "point": [4.17, 4.17],
+          "direction": [0, 1, 0],
+          "expected": null,
+          "tolerance": 0.5
+        },
+        {
+          "id": "B-DIM-002", 
+          "description": "Bathroom width",
+          "point": [20.83, 4.17],
+          "direction": [0, 1, 0],
+          "expected": 7.792,
+          "tolerance": 0.25
+        },
+        {
+          "id": "B-DIM-003",
+          "description": "Bathroom length",
+          "point": [20.83, 4.17],
+          "direction": [1, 0, 0],
+          "expected": 8.958,
+          "tolerance": 0.25,
+          "offset": [0, -8.33, 0]
+        },
+        {
+          "id": "B-DIM-004",
+          "description": "Guest bedroom width",
+          "point": [37.5, 11.67],
+          "direction": [0, 1, 0],
+          "expected": 9.042,
+          "tolerance": 0.25,
+          "offset": [8.33, 0, 0]
+        },
+        {
+          "id": "B-DIM-005",
+          "description": "Guest bedroom length",
+          "point": [37.5, 11.67],
+          "direction": [1, 0, 0],
+          "expected": 8.583,
+          "tolerance": 0.25
+        },
+        {
+          "id": "B-DIM-006",
+          "description": "HT room width",
+          "point": [4.17, 16.67],
+          "direction": [0, 1, 0],
+          "expected": 14.583,
+          "tolerance": 0.5
+        },
+        {
+          "id": "B-DIM-007",
+          "description": "Hallway width",
+          "point": [25, 10],
+          "direction": [1, 0, 0],
+          "expected": 18.833,
+          "tolerance": 0.25
+        },
+        {
+          "id": "B-DIM-008",
+          "description": "Hallway height",
+          "point": [25, 10],
+          "direction": [0, 1, 0],
+          "expected": 3.0,
+          "tolerance": 0.25
+        }
+      ]
+    },
+    {
+      "level": "Level 1",
+      "dimensions": [
+        {
+          "id": "L1-DIM-001",
+          "description": "Playroom width",
+          "point": [2.5, 4.17],
+          "direction": [0, 1, 0],
+          "expected": 13.167,
+          "tolerance": 0.25,
+          "offset": [-7.5, 0, 0]
+        },
+        {
+          "id": "L1-DIM-002",
+          "description": "Playroom length",
+          "point": [2, 10.83],
+          "direction": [1, 0, 0],
+          "expected": 7.292,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L1-DIM-003",
+          "description": "Family room width",
+          "point": [2.5, 16.67],
+          "direction": [0, 1, 0],
+          "expected": 17.5,
+          "tolerance": 0.5,
+          "offset": [-7.5, 0, 0]
+        },
+        {
+          "id": "L1-DIM-004",
+          "description": "Reading room length",
+          "point": [30.17, 1.67],
+          "direction": [1, 0, 0],
+          "expected": 17.792,
+          "tolerance": 0.25,
+          "offset": [0, -8.33, 0]
+        },
+        {
+          "id": "L1-DIM-005",
+          "description": "Mudroom depth",
+          "point": [18.75, 1.67],
+          "direction": [0, 1, 0],
+          "expected": 5.0,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L1-DIM-006",
+          "description": "Dining room width",
+          "point": [33.33, 22.5],
+          "direction": [1, 0, 0],
+          "expected": 11.0,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L1-DIM-007",
+          "description": "Kitchen width",
+          "point": [26.25, 20.83],
+          "direction": [0, 1, 0],
+          "expected": 15.333,
+          "tolerance": 0.5
+        },
+        {
+          "id": "L1-DIM-008",
+          "description": "Kitchen + living length",
+          "point": [14.17, 30],
+          "direction": [1, 0, 0],
+          "expected": 27.833,
+          "tolerance": 0.5,
+          "offset": [0, 8.33, 0]
+        }
+      ]
+    },
+    {
+      "level": "Level 2",
+      "dimensions": [
+        {
+          "id": "L2-DIM-001",
+          "description": "Pierre's office width",
+          "point": [35.42, 24.17],
+          "direction": [1, 0, 0],
+          "expected": 10.0,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L2-DIM-002",
+          "description": "Pierre's office depth",
+          "point": [38.33, 24.17],
+          "direction": [0, 1, 0],
+          "expected": 11.0,
+          "tolerance": 0.25,
+          "offset": [4.17, 0, 0]
+        },
+        {
+          "id": "L2-DIM-003",
+          "description": "Master bedroom width",
+          "point": [12.5, -4.17],
+          "direction": [1, 0, 0],
+          "expected": 20.375,
+          "tolerance": 0.5,
+          "offset": [0, -17.5, 0]
+        },
+        {
+          "id": "L2-DIM-004",
+          "description": "Master bedroom depth",
+          "point": [12.5, -12.5],
+          "direction": [0, 1, 0],
+          "expected": 18.542,
+          "tolerance": 0.5
+        },
+        {
+          "id": "L2-DIM-005",
+          "description": "Elodie's office width",
+          "point": [20.42, 25.42],
+          "direction": [1, 0, 0],
+          "expected": 10.917,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L2-DIM-006",
+          "description": "Bathroom width",
+          "point": [0.83, 5],
+          "direction": [0, 1, 0],
+          "expected": 9.625,
+          "tolerance": 0.25,
+          "offset": [-3.33, 0, 0]
+        },
+        {
+          "id": "L2-DIM-007",
+          "description": "Laundry room width",
+          "point": [10.42, 1.67],
+          "direction": [1, 0, 0],
+          "expected": 3.0,
+          "tolerance": 0.25
+        },
+        {
+          "id": "L2-DIM-008",
+          "description": "Hallway width",
+          "point": [27.5, 17.83],
+          "direction": [1, 0, 0],
+          "expected": 3.0,
+          "tolerance": 0.25
+        }
+      ]
+    }
+  ]
 }

@@ -13,6 +13,9 @@ namespace AsBuilt.Models
 
         [JsonProperty("materials")]
         public Dictionary<string, MaterialDefinition> Materials { get; set; }
+
+        [JsonProperty("dimension_validations")]
+        public List<DimensionValidationSet> DimensionValidations { get; set; }
     }
 
     public class ProjectInfo
@@ -106,5 +109,38 @@ namespace AsBuilt.Models
 
         [JsonProperty("thickness")]
         public double Thickness { get; set; }
+    }
+
+    public class DimensionValidationSet
+    {
+        [JsonProperty("level")]
+        public string Level { get; set; }
+
+        [JsonProperty("dimensions")]
+        public List<DimensionValidation> Dimensions { get; set; }
+    }
+
+    public class DimensionValidation
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("point")]
+        public double[] Point { get; set; }
+
+        [JsonProperty("direction")]
+        public double[] Direction { get; set; }
+
+        [JsonProperty("expected")]
+        public double? Expected { get; set; }
+
+        [JsonProperty("tolerance")]
+        public double Tolerance { get; set; }
+
+        [JsonProperty("offset")]
+        public double[] Offset { get; set; }
     }
 }

@@ -49,3 +49,10 @@ Building measurements are stored in `measurements.json` with:
 - Handles non-orthogonal walls
 - Creates proper wall joins at corners
 - Supports multiple wall compositions
+- **Dimension validation with visual feedback**:
+  - Color-coded dimensions based on deviation from expected values
+  - Black: Verified (±0.25")
+  - Dark gray: Within tolerance (±0.5")
+  - Brown: Minor deviation (±1.0")
+  - Red: Major deviation (>1.0")
+  - Light gray: Unverified (no expected value)
