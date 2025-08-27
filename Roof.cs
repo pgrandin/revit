@@ -79,7 +79,7 @@ namespace MyRevit
                         walls p = null;
                         foreach (walls w in s.walls)
                         {
-                            XYZ a = w.coords[0] is null ?
+                            XYZ a = w.coords[0] == null ?
                                 new XYZ(p.coords[1][0] / 12.0, p.coords[1][1] / 12.0, roof_level.Elevation) :
                                 new XYZ(w.coords[0][0] / 12.0, w.coords[0][1] / 12.0, roof_level.Elevation);
                             XYZ b = new XYZ(w.coords[1][0] / 12.0, w.coords[1][1] / 12.0, roof_level.Elevation);

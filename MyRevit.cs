@@ -55,24 +55,46 @@ namespace MyRevit
 
         public Result load_families(Document doc)
         {
-            Transaction trans = new Transaction(doc);
-            // 
-            using (trans = new Transaction(doc))
+            try
             {
+                Transaction trans = new Transaction(doc);
+                // 
+                using (trans = new Transaction(doc))
+                {
+                    trans.Start("Families");
 
-                trans.Start("Families");
+                    Family tf = null;
 
-                Family tf = null;
+                    string mydocs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                    string tfamilyPath = mydocs + @"\revit\Families\Sliding_Window_6261.rfa";
 
-                string mydocs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-                string tfamilyPath = mydocs + @"\revit\Families\Sliding_Window_6261.rfa";
+                    if (System.IO.File.Exists(tfamilyPath))
+                    {
+                        doc.LoadFamily(tfamilyPath, out tf);
+                        DebugLogger.Log($"Loaded family: {tfamilyPath}");
+                    }
+                    else
+                    {
+                        DebugLogger.Log($"Family not found, skipping: {tfamilyPath}");
+                    }
 
-                doc.LoadFamily(tfamilyPath, out tf);
+                    tfamilyPath = mydocs + @"\revit\Families\siding-profile.rfa";
+                    if (System.IO.File.Exists(tfamilyPath))
+                    {
+                        doc.LoadFamily(tfamilyPath, out tf);
+                        DebugLogger.Log($"Loaded family: {tfamilyPath}");
+                    }
+                    else
+                    {
+                        DebugLogger.Log($"Family not found, skipping: {tfamilyPath}");
+                    }
 
-                tfamilyPath = mydocs + @"\revit\Families\siding-profile.rfa";
-                doc.LoadFamily(tfamilyPath, out tf);
-
-                trans.Commit();
+                    trans.Commit();
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugLogger.LogException(ex, "Failed to load families");
             }
             return Result.Succeeded;
         }
@@ -400,47 +422,79 @@ namespace MyRevit
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            // Main entrypoint
+            DebugLogger.LogStart("Build.Execute");
+            
+            try
+            {
+                //Get application and document objects
+                UIApplication uiapp = commandData.Application;
+                Document doc = uiapp.ActiveUIDocument.Document;
+                DebugLogger.Log($"Document: {doc.Title}, App Version: {uiapp.Application.VersionNumber}");
 
-            //Get application and document objects
-            UIApplication uiapp = commandData.Application;
-            Document doc = uiapp.ActiveUIDocument.Document;
+                // Try to find Site view
+                DebugLogger.Log("Looking for Site view...");
+                ViewPlan site = new FilteredElementCollector(doc)
+                    .OfClass(typeof(ViewPlan))
+                    .Cast<ViewPlan>().FirstOrDefault(q
+                    => q.Name == "Site");
 
-            ViewPlan site = new FilteredElementCollector(doc)
-                .OfClass(typeof(ViewPlan))
-                .Cast<ViewPlan>().FirstOrDefault(q
-                => q.Name == "Site");
+                if (site != null)
+                {
+                    DebugLogger.Log($"Found Site view: {site.Name}");
+                    uiapp.ActiveUIDocument.RequestViewChange(site);
+                }
+                else
+                {
+                    DebugLogger.Log("Site view not found, continuing anyway");
+                }
 
-            uiapp.ActiveUIDocument.RequestViewChange(site);
+                // Setup paints
+                DebugLogger.Log("Setting up paints...");
+                this.paints.Add(new Paint("SW7050", new Color(207, 202, 189))); // Useful Gray
+                this.paints.Add(new Paint("SW6840", new Color(181, 77, 127))); // Exuberant Pink
+                this.paints.Add(new Paint("SW7009", new Color(232, 227, 217))); // Pearly White
+                this.paints.Add(new Paint("SW1015", new Color(198, 191, 179))); // Skyline Steel (exterior)
+                Paint.setup_paints(doc, this.paints);
 
-            this.paints.Add(new Paint("SW7050", new Color(207, 202, 189))); // Useful Gray
-            this.paints.Add(new Paint("SW6840", new Color(181, 77, 127))); // Exuberant Pink
-            this.paints.Add(new Paint("SW7009", new Color(232, 227, 217))); // Pearly White
+                // Setup document
+                DebugLogger.Log("Setting up units...");
+                setup_units(doc);
+                
+                DebugLogger.Log("Setting up elevation markers...");
+                setup_elevation_markers(doc);
+                
+                DebugLogger.Log("Setting up levels...");
+                setup_levels(doc);
+                
+                DebugLogger.Log("Loading families...");
+                var familyResult = load_families(doc);
+                DebugLogger.Log($"Family load result: {familyResult}");
+                
+                DebugLogger.Log("Setting up wall structure...");
+                setup_wall_struct(doc);
 
-            this.paints.Add(new Paint("SW1015", new Color(198, 191, 179))); // Skyline Steel (exterior)
+                // Build levels
+                DebugLogger.Log("Creating Level1...");
+                var l1 = new Level1(uiapp, this.paints);
+                
+                DebugLogger.Log("Creating Level2...");
+                var l2 = new Level2(uiapp, this.paints);
 
-            Paint.setup_paints(doc, this.paints);
+                // Generate floor plans and export
+                DebugLogger.Log("Starting floor plan export...");
+                var exporter = new FloorPlanExporter(doc);
+                exporter.ExecuteFullWorkflow();
 
-            setup_units(doc);
-            setup_elevation_markers(doc);
-            setup_levels(doc);
-            load_families(doc);
-            setup_wall_struct(doc);
-
-            // var b = new Basement(uiapp);
-            // b.setup();
-            var l1 = new Level1(uiapp, this.paints);
-            var l2 = new Level2(uiapp, this.paints);
-            // var g = new Garage(doc);
-            // g.setup();
-            // var r = new Roof(doc);
-            // r.setup_roof();
-
-            // create_schedule(doc);
-
-            // uiapp.ActiveUIDocument.RequestViewChange(floorView);
-
-            return Result.Succeeded;
+                DebugLogger.LogEnd("Build.Execute", true);
+                return Result.Succeeded;
+            }
+            catch (Exception ex)
+            {
+                DebugLogger.LogException(ex, "Main execution failed");
+                message = ex.Message;
+                DebugLogger.LogEnd("Build.Execute", false);
+                return Result.Failed;
+            }
         }
     }
 

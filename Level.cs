@@ -223,7 +223,7 @@ namespace MyRevit
             using (trans = new Transaction(doc))
             {
                 trans.Start("View plans");
-                if (view is null) { view = ViewPlan.Create(doc, FviewFamily.Id, level.Id); }
+                if (view == null) { view = ViewPlan.Create(doc, FviewFamily.Id, level.Id); }
                 trans.Commit();
             }
 
@@ -303,7 +303,7 @@ namespace MyRevit
                             foreach (walls w in s.walls)
                             {
                                 // coords.Add(new XYZ(w.coords[0], w.coords[1], level.Elevation));
-                                XYZ a = w.coords[0] is null ?
+                                XYZ a = w.coords[0] == null ?
                                     new XYZ(p.coords[1][0] / 12.0, p.coords[1][1] / 12.0, level.Elevation) :
                                     new XYZ(w.coords[0][0] / 12.0, w.coords[0][1] / 12.0, level.Elevation);
                                 XYZ b = new XYZ(w.coords[1][0] / 12.0, w.coords[1][1] / 12.0, level.Elevation);

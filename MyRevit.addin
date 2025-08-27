@@ -23,4 +23,35 @@
 		<VendorId>ADSK</VendorId>
 		<VendorDescription>Autodesk, Inc, www.autodesk.com</VendorDescription>
 	</AddIn>	
+	<AddIn Type="Command">
+		<Name>TestRunner</Name>
+		<FullClassName>MyRevit.TestRunner</FullClassName>
+		<Text>Run Tests</Text>
+		<Description>Run automated tests for the add-in</Description>
+		<VisibilityMode>AlwaysVisible</VisibilityMode>
+		<Assembly>MyRevit.dll</Assembly>
+		<AddInId>502fe383-2648-4e98-adf8-5e6047f9dc36</AddInId>
+		<VendorId>ADSK</VendorId>
+		<VendorDescription>Autodesk, Inc, www.autodesk.com</VendorDescription>
+	</AddIn>
+	<AddIn Type="Command">
+		<Name>SimpleAutomation</Name>
+		<FullClassName>MyRevit.SimpleAutomation</FullClassName>
+		<Text>Simple Auto</Text>
+		<Description>Simple automation test</Description>
+		<VisibilityMode>AlwaysVisible</VisibilityMode>
+		<Assembly>MyRevit.dll</Assembly>
+		<AddInId>12345678-90ab-cdef-1234-567890abcdef</AddInId>
+		<VendorId>ADSK</VendorId>
+		<VendorDescription>Autodesk, Inc, www.autodesk.com</VendorDescription>
+		<CommandType>Automation</CommandType>
+	</AddIn>
+	<AddIn Type="DBApplication">
+		<Name>SimplifiedDBApp</Name>
+		<Assembly>MyRevit.dll</Assembly>
+		<ClientId>deadbeef-dead-beef-dead-beefdeadbeef</ClientId>
+		<FullClassName>MyRevit.SimplifiedDBApp</FullClassName>
+		<VendorId>ADSK</VendorId>
+		<VendorDescription>Autodesk, Inc, www.autodesk.com</VendorDescription>
+	</AddIn>
 </RevitAddIns>

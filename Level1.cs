@@ -67,7 +67,7 @@ namespace MyRevit
                 {
                     Line line;
                     line = Line.CreateBound(
-                        (coords2[i][0] is null ?
+                        (coords2[i][0] == null ?
                             coords2[i - 1][1].Divide(12).Add(new XYZ(0, 0, level.Elevation)) :
                             coords2[i][0].Divide(12).Add(new XYZ(0, 0, level.Elevation))
                         ),
